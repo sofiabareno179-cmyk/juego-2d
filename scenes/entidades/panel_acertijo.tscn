@@ -1,0 +1,70 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/entidades/panel_acertijo.gd" id="1_panel"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cuerpo"]
+size = Vector2(36, 36)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_zona"]
+size = Vector2(56, 56)
+
+[node name="PanelAcertijo" type="StaticBody2D"]
+collision_layer = 5
+collision_mask = 0
+script = ExtResource("1_panel")
+
+[node name="BrilloPista" type="Polygon2D" parent="."]
+visible = false
+color = Color(0.45, 0.9, 1, 0.5)
+polygon = PackedVector2Array(-26, 0, -18, -18, 0, -26, 18, -18, 26, 0, 18, 18, 0, 26, -18, 18)
+
+[node name="Marco" type="ColorRect" parent="."]
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+color = Color(0.12, 0.1, 0.14, 1)
+
+[node name="VisualBase" type="ColorRect" parent="."]
+offset_left = -17.0
+offset_top = -17.0
+offset_right = 17.0
+offset_bottom = 17.0
+color = Color(0.42, 0.3, 0.25, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_cuerpo")
+
+[node name="ZonaInteraccion" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ZonaInteraccion"]
+shape = SubResource("RectangleShape2D_zona")
+
+[node name="EtiquetaNombre" type="Label" parent="."]
+visible = false
+offset_left = -68.0
+offset_top = 20.0
+offset_right = 68.0
+offset_bottom = 36.0
+theme_override_colors/font_color = Color(0.88, 0.9, 0.96, 0.9)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.85)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 11
+horizontal_alignment = 1
+
+[node name="EtiquetaInteraccion" type="Label" parent="."]
+visible = false
+offset_left = -64.0
+offset_top = -42.0
+offset_right = 64.0
+offset_bottom = -22.0
+theme_override_colors/font_color = Color(0.55, 0.95, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 12
+text = "[E] Examinar"
+horizontal_alignment = 1

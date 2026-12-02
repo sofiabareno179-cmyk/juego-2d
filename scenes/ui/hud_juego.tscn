@@ -1,0 +1,216 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/hud_controller.gd" id="1_hud"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_barra"]
+bg_color = Color(0.06, 0.04, 0.08, 0.84)
+border_width_bottom = 2
+border_color = Color(0.62, 0.14, 0.2, 0.85)
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dialogo"]
+bg_color = Color(0.07, 0.05, 0.09, 0.92)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.78, 0.2, 0.26, 0.9)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_inventario"]
+bg_color = Color(0.05, 0.04, 0.07, 0.86)
+border_width_left = 1
+border_width_top = 2
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.62, 0.16, 0.22, 0.85)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_left = 6
+corner_radius_bottom_right = 6
+
+[node name="HudJuego" type="CanvasLayer"]
+layer = 10
+script = ExtResource("1_hud")
+
+[node name="Interfaz" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="BarraSuperior" type="PanelContainer" parent="Interfaz"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 16.0
+offset_right = -16.0
+offset_bottom = 52.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_barra")
+
+[node name="MargenSuperior" type="MarginContainer" parent="Interfaz/BarraSuperior"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 8
+
+[node name="FilaSuperior" type="HBoxContainer" parent="Interfaz/BarraSuperior/MargenSuperior"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="EtiquetaNivel" type="Label" parent="Interfaz/BarraSuperior/MargenSuperior/FilaSuperior"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.92, 0.88, 0.94, 1)
+theme_override_font_sizes/font_size = 16
+text = "Nivel 1: Gran Vestíbulo Vampírico"
+vertical_alignment = 1
+
+[node name="EtiquetaReloj" type="Label" parent="Interfaz/BarraSuperior/MargenSuperior/FilaSuperior"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.96, 0.95, 0.98, 1)
+theme_override_font_sizes/font_size = 26
+text = "03:00"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="EtiquetaAuriculares" type="Label" parent="Interfaz/BarraSuperior/MargenSuperior/FilaSuperior"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.82, 0.84, 0.9, 1)
+theme_override_font_sizes/font_size = 15
+text = "[Q] Auriculares: Listos"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="CuadroMensajes" type="PanelContainer" parent="Interfaz"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -360.0
+offset_top = -170.0
+offset_right = 360.0
+offset_bottom = -96.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dialogo")
+
+[node name="MargenMensaje" type="MarginContainer" parent="Interfaz/CuadroMensajes"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 10
+
+[node name="EtiquetaMensaje" type="Label" parent="Interfaz/CuadroMensajes/MargenMensaje"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.97, 0.95, 0.98, 1)
+theme_override_font_sizes/font_size = 16
+text = "Mensaje de pista o diálogo."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="BarraInventario" type="PanelContainer" parent="Interfaz"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -480.0
+offset_top = -84.0
+offset_right = 480.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_inventario")
+
+[node name="MargenInventario" type="MarginContainer" parent="Interfaz/BarraInventario"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 8
+
+[node name="ContenedorSlots" type="HBoxContainer" parent="Interfaz/BarraInventario/MargenInventario"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="PanelDerrota" type="PanelContainer" parent="Interfaz"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -210.0
+offset_top = -90.0
+offset_right = 210.0
+offset_bottom = 90.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dialogo")
+
+[node name="MargenDerrota" type="MarginContainer" parent="Interfaz/PanelDerrota"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxDerrota" type="VBoxContainer" parent="Interfaz/PanelDerrota/MargenDerrota"]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="TituloDerrota" type="Label" parent="Interfaz/PanelDerrota/MargenDerrota/VBoxDerrota"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.3, 0.35, 1)
+theme_override_font_sizes/font_size = 22
+text = "¡Tiempo Agotado!"
+horizontal_alignment = 1
+
+[node name="SubtituloDerrota" type="Label" parent="Interfaz/PanelDerrota/MargenDerrota/VBoxDerrota"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Las puertas de la mansión se han sellado."
+horizontal_alignment = 1
+
+[node name="BotonReintentar" type="Button" parent="Interfaz/PanelDerrota/MargenDerrota/VBoxDerrota"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Reintentar Nivel"
+
+[node name="TemporizadorMensaje" type="Timer" parent="."]
+one_shot = true

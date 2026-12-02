@@ -1,0 +1,234 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/niveles/controlador_nivel.gd" id="1_ctrl"]
+[ext_resource type="PackedScene" path="res://scenes/entidades/jugador.tscn" id="2_jugador"]
+[ext_resource type="PackedScene" path="res://scenes/entidades/objeto_recolectable.tscn" id="3_objeto"]
+[ext_resource type="PackedScene" path="res://scenes/entidades/puerta_salida.tscn" id="4_puerta"]
+[ext_resource type="PackedScene" path="res://scenes/entidades/panel_acertijo.tscn" id="5_panel"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud_juego.tscn" id="6_hud"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_nieve_dia"]
+emission_shape = 3
+emission_box_extents = Vector3(560, 10, 1)
+gravity = Vector3(-10, 42, 0)
+scale_min = 2.0
+scale_max = 4.5
+color = Color(1, 1, 1, 0.85)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_muro_horiz"]
+size = Vector2(1024, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_muro_vert"]
+size = Vector2(32, 570)
+
+[node name="Nivel2JardinDiaNevado" type="Node2D"]
+script = ExtResource("1_ctrl")
+numero_nivel = 2
+mensaje_introduccion = "Jardín de Flores Nevado: la nieve ralentiza tus pasos; lee la placa de la fuente."
+secuencia_esperada = Array[String](["rosa_roja", "hortensia_azul", "flor_blanca"])
+recompensas_secuencia = Array[String](["llave_invernadero"])
+mensaje_secuencia_completada = "¡El mecanismo de la fuente se abre y obtienes la Llave del Invernadero!"
+mensaje_secuencia_reiniciada = "Ese no es el orden floral grabado en la fuente. Inténtalo de nuevo."
+
+[node name="DecoradoFondo" type="Node2D" parent="."]
+
+[node name="SueloNieveDia" type="ColorRect" parent="DecoradoFondo"]
+offset_left = 128.0
+offset_top = 60.0
+offset_right = 1152.0
+offset_bottom = 626.0
+color = Color(0.84, 0.9, 0.96, 1)
+
+[node name="SenderoVertical" type="ColorRect" parent="DecoradoFondo"]
+offset_left = 590.0
+offset_top = 90.0
+offset_right = 690.0
+offset_bottom = 596.0
+color = Color(0.62, 0.65, 0.7, 1)
+
+[node name="SenderoHorizontal" type="ColorRect" parent="DecoradoFondo"]
+offset_left = 200.0
+offset_top = 300.0
+offset_right = 1080.0
+offset_bottom = 385.0
+color = Color(0.62, 0.65, 0.7, 1)
+
+[node name="SetoNoroeste" type="ColorRect" parent="DecoradoFondo"]
+offset_left = 220.0
+offset_top = 135.0
+offset_right = 380.0
+offset_bottom = 178.0
+color = Color(0.18, 0.35, 0.25, 1)
+
+[node name="NieveSetoNoroeste" type="ColorRect" parent="DecoradoFondo"]
+offset_left = 220.0
+offset_top = 135.0
+offset_right = 380.0
+offset_bottom = 149.0
+color = Color(0.95, 0.97, 1, 1)
+
+[node name="SetoNoreste" type="ColorRect" parent="DecoradoFondo"]
+offset_left = 900.0
+offset_top = 135.0
+offset_right = 1060.0
+offset_bottom = 178.0
+color = Color(0.18, 0.35, 0.25, 1)
+
+[node name="NieveSetoNoreste" type="ColorRect" parent="DecoradoFondo"]
+offset_left = 900.0
+offset_top = 135.0
+offset_right = 1060.0
+offset_bottom = 149.0
+color = Color(0.95, 0.97, 1, 1)
+
+[node name="FuenteCentral" type="ColorRect" parent="DecoradoFondo"]
+offset_left = 580.0
+offset_top = 285.0
+offset_right = 700.0
+offset_bottom = 400.0
+color = Color(0.55, 0.66, 0.78, 1)
+
+[node name="AguaFuente" type="ColorRect" parent="DecoradoFondo"]
+offset_left = 596.0
+offset_top = 301.0
+offset_right = 684.0
+offset_bottom = 384.0
+color = Color(0.45, 0.78, 0.94, 0.9)
+
+[node name="FarolJardin" type="ColorRect" parent="DecoradoFondo"]
+offset_left = 240.0
+offset_top = 485.0
+offset_right = 264.0
+offset_bottom = 525.0
+color = Color(0.16, 0.16, 0.2, 1)
+
+[node name="LuzFarol" type="ColorRect" parent="DecoradoFondo"]
+offset_left = 236.0
+offset_top = 471.0
+offset_right = 268.0
+offset_bottom = 491.0
+color = Color(1, 0.9, 0.55, 1)
+
+[node name="Limites" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="MuroNorte" type="CollisionShape2D" parent="Limites"]
+position = Vector2(640, 74)
+shape = SubResource("RectangleShape2D_muro_horiz")
+
+[node name="MuroSur" type="CollisionShape2D" parent="Limites"]
+position = Vector2(640, 612)
+shape = SubResource("RectangleShape2D_muro_horiz")
+
+[node name="MuroOeste" type="CollisionShape2D" parent="Limites"]
+position = Vector2(144, 343)
+shape = SubResource("RectangleShape2D_muro_vert")
+
+[node name="MuroEste" type="CollisionShape2D" parent="Limites"]
+position = Vector2(1136, 343)
+shape = SubResource("RectangleShape2D_muro_vert")
+
+[node name="MuroVisualNorte" type="ColorRect" parent="Limites"]
+offset_left = 128.0
+offset_top = 58.0
+offset_right = 1152.0
+offset_bottom = 90.0
+color = Color(0.24, 0.32, 0.34, 1)
+
+[node name="MuroVisualSur" type="ColorRect" parent="Limites"]
+offset_left = 128.0
+offset_top = 596.0
+offset_right = 1152.0
+offset_bottom = 628.0
+color = Color(0.24, 0.32, 0.34, 1)
+
+[node name="MuroVisualOeste" type="ColorRect" parent="Limites"]
+offset_left = 128.0
+offset_top = 58.0
+offset_right = 160.0
+offset_bottom = 628.0
+color = Color(0.24, 0.32, 0.34, 1)
+
+[node name="MuroVisualEste" type="ColorRect" parent="Limites"]
+offset_left = 1120.0
+offset_top = 58.0
+offset_right = 1152.0
+offset_bottom = 628.0
+color = Color(0.24, 0.32, 0.34, 1)
+
+[node name="TijerasJardin" parent="." instance=ExtResource("3_objeto")]
+position = Vector2(310, 500)
+id_objeto = "tijeras_jardin"
+mensaje_recoleccion = "Junto al farol recoges unas Tijeras de Jardín afiladas."
+color_visual = Color(0.62, 0.78, 0.92, 1)
+
+[node name="PlacaFuente" parent="." instance=ExtResource("5_panel")]
+position = Vector2(640, 430)
+id_acertijo = "placa_fuente"
+texto_etiqueta = "[E] Leer Placa"
+nombre_visible = "Placa Fuente"
+mensaje_examen = "Placa de la fuente: 'Despierta las flores en orden: Rosa Roja -> Hortensia Azul -> Flor Blanca'. Código grabado: 3058."
+mensaje_auriculares = "El hielo cruje en el borde de la fuente: 3 - 0 - 5 - 8."
+es_pista_oculta = true
+color_base = Color(0.52, 0.58, 0.66, 1)
+
+[node name="EnredaderasCongeladas" parent="." instance=ExtResource("5_panel")]
+position = Vector2(960, 445)
+id_acertijo = "enredaderas_congeladas"
+tipo = 1
+texto_etiqueta = "[E] Cortar Enredaderas"
+nombre_visible = "Enredaderas"
+mensaje_examen = "Enredaderas congeladas bloquean la Flor Blanca. Necesitas unas Tijeras de Jardín."
+mensaje_resuelto = "¡Cortaste las enredaderas congeladas con las Tijeras de Jardín!"
+objeto_requerido = "tijeras_jardin"
+color_base = Color(0.25, 0.52, 0.45, 1)
+
+[node name="MacizoRosaRoja" parent="." instance=ExtResource("5_panel")]
+position = Vector2(300, 225)
+id_acertijo = "rosa_roja"
+tipo = 2
+texto_etiqueta = "[E] Tocar Rosa Roja"
+nombre_visible = "Rosa Roja"
+mensaje_examen = "Has activado el rosal de Rosa Roja."
+color_base = Color(0.82, 0.14, 0.22, 1)
+color_resuelto = Color(0.95, 0.42, 0.48, 1)
+
+[node name="MacizoHortensiaAzul" parent="." instance=ExtResource("5_panel")]
+position = Vector2(980, 225)
+id_acertijo = "hortensia_azul"
+tipo = 2
+texto_etiqueta = "[E] Tocar Hortensia Azul"
+nombre_visible = "Hortensia Azul"
+mensaje_examen = "Has activado la Hortensia Azul bajo la escarcha."
+color_base = Color(0.24, 0.46, 0.86, 1)
+color_resuelto = Color(0.45, 0.72, 0.98, 1)
+
+[node name="MacizoFlorBlanca" parent="." instance=ExtResource("5_panel")]
+position = Vector2(960, 520)
+id_acertijo = "flor_blanca"
+tipo = 2
+texto_etiqueta = "[E] Tocar Flor Blanca"
+nombre_visible = "Flor Blanca"
+mensaje_examen = "Has activado la Flor Blanca invernal."
+color_base = Color(0.92, 0.94, 0.98, 1)
+color_resuelto = Color(0.42, 0.88, 0.65, 1)
+
+[node name="PuertaSalida" parent="." instance=ExtResource("4_puerta")]
+position = Vector2(640, 96)
+llave_requerida = "llave_invernadero"
+codigo_requerido = "3058"
+titulo_panel = "Reja del Invernadero (4 dígitos)"
+
+[node name="NieveParticulas" type="GPUParticles2D" parent="."]
+position = Vector2(640, 60)
+amount = 90
+lifetime = 7.0
+preprocess = 3.0
+process_material = SubResource("ParticleProcessMaterial_nieve_dia")
+
+[node name="Jugador" parent="." instance=ExtResource("2_jugador")]
+position = Vector2(640, 530)
+en_terreno_nieve = true
+
+[node name="HudJuego" parent="." instance=ExtResource("6_hud")]

@@ -1,0 +1,204 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/niveles/controlador_nivel.gd" id="1_ctrl"]
+[ext_resource type="PackedScene" path="res://scenes/entidades/jugador.tscn" id="2_jugador"]
+[ext_resource type="PackedScene" path="res://scenes/entidades/objeto_recolectable.tscn" id="3_objeto"]
+[ext_resource type="PackedScene" path="res://scenes/entidades/puerta_salida.tscn" id="4_puerta"]
+[ext_resource type="PackedScene" path="res://scenes/entidades/panel_acertijo.tscn" id="5_panel"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud_juego.tscn" id="6_hud"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_muro_horiz"]
+size = Vector2(1024, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_muro_vert"]
+size = Vector2(32, 570)
+
+[node name="Nivel3SalonCarmesi" type="Node2D"]
+script = ExtResource("1_ctrl")
+numero_nivel = 3
+mensaje_introduccion = "Galería Carmesí: usa tus auriculares (Q) cerca de los retratos para escuchar la melodía del órgano."
+secuencia_esperada = Array[String](["organo_do", "organo_mi", "organo_sol"])
+recompensas_secuencia = Array[String](["medallon_sangre"])
+mensaje_secuencia_completada = "¡El órgano de tubos resuena y abre un compartimento con el Medallón de Sangre!"
+mensaje_secuencia_reiniciada = "Las notas del órgano desafinan. Escucha de nuevo los retratos con Q."
+
+[node name="DecoradoFondo" type="Node2D" parent="."]
+
+[node name="SueloGaleria" type="ColorRect" parent="DecoradoFondo"]
+offset_left = 128.0
+offset_top = 60.0
+offset_right = 1152.0
+offset_bottom = 626.0
+color = Color(0.13, 0.06, 0.09, 1)
+
+[node name="AlfombraCarmesi" type="ColorRect" parent="DecoradoFondo"]
+offset_left = 300.0
+offset_top = 180.0
+offset_right = 980.0
+offset_bottom = 500.0
+color = Color(0.36, 0.05, 0.1, 1)
+
+[node name="LuzLunaRojaIzq" type="ColorRect" parent="DecoradoFondo"]
+offset_left = 200.0
+offset_top = 140.0
+offset_right = 330.0
+offset_bottom = 320.0
+color = Color(0.65, 0.08, 0.14, 0.25)
+
+[node name="LuzLunaRojaDer" type="ColorRect" parent="DecoradoFondo"]
+offset_left = 950.0
+offset_top = 140.0
+offset_right = 1080.0
+offset_bottom = 320.0
+color = Color(0.65, 0.08, 0.14, 0.25)
+
+[node name="OrganoTubos" type="ColorRect" parent="DecoradoFondo"]
+offset_left = 470.0
+offset_top = 200.0
+offset_right = 810.0
+offset_bottom = 255.0
+color = Color(0.26, 0.16, 0.12, 1)
+
+[node name="TubosDorados" type="ColorRect" parent="DecoradoFondo"]
+offset_left = 490.0
+offset_top = 180.0
+offset_right = 790.0
+offset_bottom = 204.0
+color = Color(0.78, 0.62, 0.26, 1)
+
+[node name="Limites" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="MuroNorte" type="CollisionShape2D" parent="Limites"]
+position = Vector2(640, 74)
+shape = SubResource("RectangleShape2D_muro_horiz")
+
+[node name="MuroSur" type="CollisionShape2D" parent="Limites"]
+position = Vector2(640, 612)
+shape = SubResource("RectangleShape2D_muro_horiz")
+
+[node name="MuroOeste" type="CollisionShape2D" parent="Limites"]
+position = Vector2(144, 343)
+shape = SubResource("RectangleShape2D_muro_vert")
+
+[node name="MuroEste" type="CollisionShape2D" parent="Limites"]
+position = Vector2(1136, 343)
+shape = SubResource("RectangleShape2D_muro_vert")
+
+[node name="MuroVisualNorte" type="ColorRect" parent="Limites"]
+offset_left = 128.0
+offset_top = 58.0
+offset_right = 1152.0
+offset_bottom = 90.0
+color = Color(0.2, 0.08, 0.12, 1)
+
+[node name="MuroVisualSur" type="ColorRect" parent="Limites"]
+offset_left = 128.0
+offset_top = 596.0
+offset_right = 1152.0
+offset_bottom = 628.0
+color = Color(0.2, 0.08, 0.12, 1)
+
+[node name="MuroVisualOeste" type="ColorRect" parent="Limites"]
+offset_left = 128.0
+offset_top = 58.0
+offset_right = 160.0
+offset_bottom = 628.0
+color = Color(0.2, 0.08, 0.12, 1)
+
+[node name="MuroVisualEste" type="ColorRect" parent="Limites"]
+offset_left = 1120.0
+offset_top = 58.0
+offset_right = 1152.0
+offset_bottom = 628.0
+color = Color(0.2, 0.08, 0.12, 1)
+
+[node name="RetratoI" parent="." instance=ExtResource("5_panel")]
+position = Vector2(240, 225)
+id_acertijo = "retrato_1"
+texto_etiqueta = "[E] Observar Retrato I"
+nombre_visible = "Retrato I"
+mensaje_examen = "Un retrato antiguo bañado en luz carmesí. Parece murmurar en silencio..."
+mensaje_auriculares = "Susurro del Retrato I: 'Primera nota de la sinfonía: DO. Primeros dígitos: 71'."
+es_pista_oculta = true
+color_base = Color(0.48, 0.14, 0.18, 1)
+
+[node name="RetratoII" parent="." instance=ExtResource("5_panel")]
+position = Vector2(240, 435)
+id_acertijo = "retrato_2"
+texto_etiqueta = "[E] Observar Retrato II"
+nombre_visible = "Retrato II"
+mensaje_examen = "Retrato de una violinista pálida. Algo resuena dentro del lienzo."
+mensaje_auriculares = "Susurro del Retrato II: 'Segunda nota: MI. Últimos dígitos de la clave: 94'."
+es_pista_oculta = true
+color_base = Color(0.48, 0.14, 0.18, 1)
+
+[node name="RetratoIII" parent="." instance=ExtResource("5_panel")]
+position = Vector2(1040, 225)
+id_acertijo = "retrato_3"
+texto_etiqueta = "[E] Observar Retrato III"
+nombre_visible = "Retrato III"
+mensaje_examen = "Retrato del señor del castillo junto al órgano."
+mensaje_auriculares = "Susurro del Retrato III: 'Tercera nota para cerrar el acorde: SOL'."
+es_pista_oculta = true
+color_base = Color(0.48, 0.14, 0.18, 1)
+
+[node name="OrganoDo" parent="." instance=ExtResource("5_panel")]
+position = Vector2(510, 285)
+id_acertijo = "organo_do"
+tipo = 2
+texto_etiqueta = "[E] Tecla DO"
+nombre_visible = "Tecla DO"
+mensaje_examen = "Suena la nota DO."
+color_base = Color(0.86, 0.84, 0.88, 1)
+color_resuelto = Color(0.45, 0.88, 0.62, 1)
+
+[node name="OrganoMi" parent="." instance=ExtResource("5_panel")]
+position = Vector2(595, 285)
+id_acertijo = "organo_mi"
+tipo = 2
+texto_etiqueta = "[E] Tecla MI"
+nombre_visible = "Tecla MI"
+mensaje_examen = "Suena la nota MI."
+color_base = Color(0.86, 0.84, 0.88, 1)
+color_resuelto = Color(0.45, 0.88, 0.62, 1)
+
+[node name="OrganoSol" parent="." instance=ExtResource("5_panel")]
+position = Vector2(680, 285)
+id_acertijo = "organo_sol"
+tipo = 2
+texto_etiqueta = "[E] Tecla SOL"
+nombre_visible = "Tecla SOL"
+mensaje_examen = "Suena la nota SOL."
+color_base = Color(0.86, 0.84, 0.88, 1)
+color_resuelto = Color(0.45, 0.88, 0.62, 1)
+
+[node name="OrganoSi" parent="." instance=ExtResource("5_panel")]
+position = Vector2(765, 285)
+id_acertijo = "organo_si"
+tipo = 2
+texto_etiqueta = "[E] Tecla SI"
+nombre_visible = "Tecla SI"
+mensaje_examen = "Suena la nota SI."
+color_base = Color(0.86, 0.84, 0.88, 1)
+color_resuelto = Color(0.45, 0.88, 0.62, 1)
+
+[node name="FragmentoLunar" parent="." instance=ExtResource("3_objeto")]
+position = Vector2(1010, 455)
+id_objeto = "fragmento_lunar"
+mensaje_recoleccion = "Bajo el ventanal recoges un brillante Fragmento Lunar."
+es_pista_oculta = true
+texto_pista_auriculares = "Un destello plateado vibra bajo el ventanal derecho."
+color_visual = Color(0.68, 0.84, 1, 1)
+
+[node name="PuertaSalida" parent="." instance=ExtResource("4_puerta")]
+position = Vector2(640, 96)
+llave_requerida = "llave_reja_norte"
+codigo_requerido = "7194"
+titulo_panel = "Reja Norte (4 dígitos)"
+
+[node name="Jugador" parent="." instance=ExtResource("2_jugador")]
+position = Vector2(640, 525)
+
+[node name="HudJuego" parent="." instance=ExtResource("6_hud")]

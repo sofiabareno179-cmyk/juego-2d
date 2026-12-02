@@ -1,0 +1,117 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/entidades/jugador.gd" id="1_jugador"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_cuerpo"]
+radius = 14.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_interaccion"]
+radius = 24.0
+
+[node name="Jugador" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 5
+script = ExtResource("1_jugador")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 6)
+shape = SubResource("CircleShape2D_cuerpo")
+
+[node name="AuraAuriculares" type="Node2D" parent="."]
+visible = false
+
+[node name="AnilloExterior" type="Polygon2D" parent="AuraAuriculares"]
+color = Color(0.55, 0.85, 1, 0.22)
+polygon = PackedVector2Array(-48, 0, -41.5, -24, -24, -41.5, 0, -48, 24, -41.5, 41.5, -24, 48, 0, 41.5, 24, 24, 41.5, 0, 48, -24, 41.5, -41.5, 24)
+
+[node name="VisualProtagonista" type="Node2D" parent="."]
+
+[node name="Sombra" type="Polygon2D" parent="VisualProtagonista"]
+position = Vector2(0, 15)
+color = Color(0, 0, 0, 0.42)
+polygon = PackedVector2Array(-14, 0, -10, -4, 10, -4, 14, 0, 10, 4, -10, 4)
+
+[node name="CabelloLargoAtras" type="Polygon2D" parent="VisualProtagonista"]
+color = Color(0.86, 0.89, 0.96, 1)
+polygon = PackedVector2Array(-11, -22, 11, -22, 13, 3, 7, 7, -7, 7, -13, 3)
+
+[node name="PantalonAcampanado" type="Polygon2D" parent="VisualProtagonista"]
+color = Color(0.08, 0.08, 0.12, 1)
+polygon = PackedVector2Array(-7, 2, 7, 2, 11, 15, 2, 15, 0, 8, -2, 15, -11, 15)
+
+[node name="BlusaRoja" type="Polygon2D" parent="VisualProtagonista"]
+color = Color(0.78, 0.1, 0.16, 1)
+polygon = PackedVector2Array(-8, -9, 8, -9, 7, 3, -7, 3)
+
+[node name="BrazoIzquierdo" type="Polygon2D" parent="VisualProtagonista"]
+color = Color(0.96, 0.88, 0.86, 1)
+polygon = PackedVector2Array(-11, -8, -7, -8, -8, 2, -12, 2)
+
+[node name="BrazoDerecho" type="Polygon2D" parent="VisualProtagonista"]
+color = Color(0.96, 0.88, 0.86, 1)
+polygon = PackedVector2Array(7, -8, 11, -8, 12, 2, 8, 2)
+
+[node name="TatuajeRosa" type="Polygon2D" parent="VisualProtagonista"]
+color = Color(0.82, 0.08, 0.24, 1)
+polygon = PackedVector2Array(9, -4, 11, -4, 11, -1, 9, -1)
+
+[node name="MonoIzquierdo" type="Polygon2D" parent="VisualProtagonista"]
+color = Color(0.95, 0.96, 1, 1)
+polygon = PackedVector2Array(-15, -30, -8, -30, -7, -21, -14, -21)
+
+[node name="MonoDerecho" type="Polygon2D" parent="VisualProtagonista"]
+color = Color(0.95, 0.96, 1, 1)
+polygon = PackedVector2Array(8, -30, 15, -30, 14, -21, 7, -21)
+
+[node name="Rostro" type="Polygon2D" parent="VisualProtagonista"]
+color = Color(0.97, 0.9, 0.88, 1)
+polygon = PackedVector2Array(-7, -22, 7, -22, 6, -10, -6, -10)
+
+[node name="Flequillo" type="Polygon2D" parent="VisualProtagonista"]
+color = Color(0.94, 0.95, 1, 1)
+polygon = PackedVector2Array(-8, -24, 8, -24, 7, -18, 2, -20, 0, -17, -3, -20, -7, -18)
+
+[node name="OjoIzquierdo" type="Polygon2D" parent="VisualProtagonista"]
+color = Color(0.65, 0.1, 0.18, 1)
+polygon = PackedVector2Array(-4, -16, -2, -16, -2, -14, -4, -14)
+
+[node name="OjoDerecho" type="Polygon2D" parent="VisualProtagonista"]
+color = Color(0.65, 0.1, 0.18, 1)
+polygon = PackedVector2Array(2, -16, 4, -16, 4, -14, 2, -14)
+
+[node name="Auriculares" type="Polygon2D" parent="VisualProtagonista"]
+color = Color(0.1, 0.1, 0.14, 1)
+polygon = PackedVector2Array(-10, -20, -7, -20, -7, -12, -10, -12, -10, -22, 0, -26, 10, -22, 10, -12, 7, -12, 7, -20, 10, -20, 9, -24, 0, -28, -9, -24)
+
+[node name="AntorchaVisual" type="Node2D" parent="."]
+position = Vector2(-14, -3)
+
+[node name="Halo" type="Polygon2D" parent="AntorchaVisual"]
+color = Color(1, 0.58, 0.18, 0.2)
+polygon = PackedVector2Array(-38, 0, -26, -26, 0, -38, 26, -26, 38, 0, 26, 26, 0, 38, -26, 26)
+
+[node name="Mango" type="Polygon2D" parent="AntorchaVisual"]
+color = Color(0.36, 0.22, 0.12, 1)
+polygon = PackedVector2Array(-2, 0, 2, 0, 2, 11, -2, 11)
+
+[node name="Llama" type="Polygon2D" parent="AntorchaVisual"]
+color = Color(1, 0.68, 0.18, 0.95)
+polygon = PackedVector2Array(-4, 0, 0, -9, 4, 0, 2, 2, -2, 2)
+
+[node name="ZonaInteraccion" type="Area2D" parent="."]
+position = Vector2(0, 24)
+collision_layer = 0
+collision_mask = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ZonaInteraccion"]
+shape = SubResource("CircleShape2D_interaccion")
+
+[node name="SonidoAuriculares" type="AudioStreamPlayer2D" parent="."]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+limit_left = 0
+limit_top = 0
+limit_right = 1280
+limit_bottom = 720
+position_smoothing_enabled = true
+position_smoothing_speed = 8.0

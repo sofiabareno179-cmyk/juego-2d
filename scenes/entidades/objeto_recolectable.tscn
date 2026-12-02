@@ -1,0 +1,67 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/entidades/objeto_recolectable.gd" id="1_objeto"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_recolectable"]
+radius = 20.0
+
+[node name="ObjetoRecolectable" type="Area2D"]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_objeto")
+
+[node name="BrilloPista" type="Polygon2D" parent="."]
+visible = false
+color = Color(0.45, 0.9, 1, 0.55)
+polygon = PackedVector2Array(-24, 0, -17, -17, 0, -24, 17, -17, 24, 0, 17, 17, 0, 24, -17, 17)
+
+[node name="ContenedorVisual" type="Node2D" parent="."]
+
+[node name="HaloAmbiente" type="Polygon2D" parent="ContenedorVisual"]
+color = Color(0.95, 0.8, 0.3, 0.24)
+polygon = PackedVector2Array(-18, 0, -13, -13, 0, -18, 13, -13, 18, 0, 13, 13, 0, 18, -13, 13)
+
+[node name="FormaContorno" type="Polygon2D" parent="ContenedorVisual"]
+color = Color(0.06, 0.04, 0.08, 0.95)
+polygon = PackedVector2Array(-13, -6, -4, -6, -2, -3, 10, -3, 10, 2, -2, 2, -4, 6, -13, 6)
+
+[node name="FormaPrincipal" type="Polygon2D" parent="ContenedorVisual"]
+color = Color(0.95, 0.78, 0.25, 1)
+polygon = PackedVector2Array(-13, -6, -4, -6, -2, -3, 10, -3, 10, 2, -2, 2, -4, 6, -13, 6)
+
+[node name="DetalleInterior" type="Polygon2D" parent="ContenedorVisual"]
+color = Color(0.18, 0.12, 0.06, 0.9)
+polygon = PackedVector2Array(-10, -2, -7, -2, -7, 2, -10, 2)
+
+[node name="SpriteIcono" type="Sprite2D" parent="ContenedorVisual"]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_recolectable")
+
+[node name="EtiquetaNombre" type="Label" parent="."]
+offset_left = -70.0
+offset_top = 14.0
+offset_right = 70.0
+offset_bottom = 32.0
+theme_override_colors/font_color = Color(0.98, 0.92, 0.72, 0.92)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.85)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 11
+text = "Objeto"
+horizontal_alignment = 1
+
+[node name="EtiquetaInteraccion" type="Label" parent="."]
+visible = false
+offset_left = -50.0
+offset_top = -34.0
+offset_right = 50.0
+offset_bottom = -16.0
+theme_override_colors/font_color = Color(0.55, 0.95, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 12
+text = "[E] Recoger"
+horizontal_alignment = 1
