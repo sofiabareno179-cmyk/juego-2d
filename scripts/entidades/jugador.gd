@@ -134,9 +134,9 @@ func usar_auriculares() -> void:
 		reproductor_auriculares.play()
 
 	GameManager.establecer_modo_auriculares(true)
-	_notificar_pistas_ocultas(true)
 	auriculares_estado_cambiado.emit(true, 0.0)
 	GameManager.mostrar_mensaje("Modo Concentración activo: detectando frecuencias ocultas...")
+	_notificar_pistas_ocultas(true)
 
 
 func _desactivar_auriculares() -> void:
@@ -166,14 +166,35 @@ func _procesar_temporizadores_auriculares(delta: float) -> void:
 
 
 func _notificar_pistas_ocultas(activo: bool) -> void:
-	for nodo: Node in get_tree().get_nodes_in_group("pista_oculta"):
+	var pistas: Array[Node] = get_tree().get_nodes_in_group("pista_oculta")
+	var mas_cercana: Node = null
+	var menor_distancia: float = INF
+
+	if activo:
+		for nodo: Node in pistas:
+			if nodo is Node2D:
+				var distancia: float = global_position.distance_to((nodo as Node2D).global_position)
+				if distancia <= radio_deteccion_pistas and _pista_tiene_eco(nodo) and distancia < menor_distancia:
+					menor_distancia = distancia
+					mas_cercana = nodo
+
+	for nodo: Node in pistas:
+		if not nodo.has_method("resaltar_pista"):
+			continue
 		if nodo is Node2D:
 			var distancia: float = global_position.distance_to((nodo as Node2D).global_position)
 			var dentro_de_rango: bool = activo and distancia <= radio_deteccion_pistas
-			if nodo.has_method("resaltar_pista"):
-				nodo.resaltar_pista(dentro_de_rango)
-		elif nodo.has_method("resaltar_pista"):
-			nodo.resaltar_pista(activo)
+			nodo.resaltar_pista(dentro_de_rango, dentro_de_rango and nodo == mas_cercana)
+		else:
+			nodo.resaltar_pista(activo, activo)
+
+
+func _pista_tiene_eco(nodo: Node) -> bool:
+	if "mensaje_auriculares" in nodo:
+		return not String(nodo.get("mensaje_auriculares")).is_empty()
+	if "texto_pista_auriculares" in nodo:
+		return not String(nodo.get("texto_pista_auriculares")).is_empty()
+	return false
 
 
 func _actualizar_orientacion_interaccion() -> void:

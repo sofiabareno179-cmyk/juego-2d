@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene load_steps=11 format=3]
 
 [ext_resource type="Script" path="res://scripts/niveles/controlador_nivel.gd" id="1_ctrl"]
 [ext_resource type="PackedScene" path="res://scenes/entidades/jugador.tscn" id="2_jugador"]
@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" path="res://scenes/entidades/puerta_salida.tscn" id="4_puerta"]
 [ext_resource type="PackedScene" path="res://scenes/entidades/panel_acertijo.tscn" id="5_panel"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud_juego.tscn" id="6_hud"]
+[ext_resource type="PackedScene" path="res://scenes/entidades/pergamino_objetivo.tscn" id="7_pergamino"]
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_nieve_dia"]
 emission_shape = 3
@@ -24,7 +25,7 @@ size = Vector2(32, 570)
 [node name="Nivel2JardinDiaNevado" type="Node2D"]
 script = ExtResource("1_ctrl")
 numero_nivel = 2
-mensaje_introduccion = "Jardín de Flores Nevado: la nieve ralentiza tus pasos; lee la placa de la fuente."
+mensaje_introduccion = "Jardín Nevado (Día): la nieve ralentiza tus pasos; consulta el pergamino sobre la piedra nevada [E]."
 secuencia_esperada = Array[String](["rosa_roja", "hortensia_azul", "flor_blanca"])
 recompensas_secuencia = Array[String](["llave_invernadero"])
 mensaje_secuencia_completada = "¡El mecanismo de la fuente se abre y obtienes la Llave del Invernadero!"
@@ -168,10 +169,36 @@ position = Vector2(640, 430)
 id_acertijo = "placa_fuente"
 texto_etiqueta = "[E] Leer Placa"
 nombre_visible = "Placa Fuente"
-mensaje_examen = "Placa de la fuente: 'Despierta las flores en orden: Rosa Roja -> Hortensia Azul -> Flor Blanca'. Código grabado: 3058."
-mensaje_auriculares = "El hielo cruje en el borde de la fuente: 3 - 0 - 5 - 8."
+mensaje_examen = "Placa de la fuente: 'Despierta las flores: Rosa Roja -> Hortensia Azul -> Flor Blanca'. Clave: inicia con las 3 flores y el 0 del hielo (30__)."
+mensaje_auriculares = "El hielo en el borde de la fuente murmura: 'Los dos primeros dígitos son 3 y 0 (30)'."
 es_pista_oculta = true
 color_base = Color(0.52, 0.58, 0.66, 1)
+
+[node name="GrabadoSetoNorte" parent="." instance=ExtResource("5_panel")]
+position = Vector2(430, 160)
+id_acertijo = "grabado_seto_n2"
+texto_etiqueta = "[E] Leer Grabado"
+nombre_visible = "Grabado Nevado"
+mensaje_examen = "Grabado en la piedra del seto noroeste: 'Cinco pétalos sobreviven a la helada. El tercer dígito de la reja es 5'."
+color_base = Color(0.46, 0.54, 0.62, 1)
+
+[node name="NotaFarol" parent="." instance=ExtResource("5_panel")]
+position = Vector2(252, 445)
+id_acertijo = "nota_farol_n2"
+texto_etiqueta = "[E] Leer Nota"
+nombre_visible = "Nota del Farol"
+mensaje_examen = "Nota sujeta al farol helado: 'Cuatro estaciones multiplicadas por dos cierran la clave: el último dígito es 8'."
+mensaje_auriculares = "Un tintineo cristalino cierra la combinación con el número 8."
+es_pista_oculta = true
+color_base = Color(0.86, 0.8, 0.58, 1)
+
+[node name="PergaminoObjetivo" parent="." instance=ExtResource("7_pergamino")]
+position = Vector2(535, 525)
+tipo_soporte = 2
+titulo_mision = "Nivel 2: Jardín Nevado (Día)"
+resumen_objetos = "Recoge las Tijeras de Jardín junto al farol (suroeste) para cortar las Enredaderas Congeladas y liberar la Flor Blanca al sureste."
+resumen_acertijo = "Lee la Placa Fuente para activar las flores en orden (Rosa Roja -> Hortensia Azul -> Flor Blanca) y obtener la Llave del Invernadero. Reúne los dígitos de la Placa, el Grabado Nevado y la Nota del Farol."
+resumen_salida = "Usa la Llave del Invernadero en la Reja norte [E] e introduce la combinación numérica de 4 dígitos."
 
 [node name="EnredaderasCongeladas" parent="." instance=ExtResource("5_panel")]
 position = Vector2(960, 445)

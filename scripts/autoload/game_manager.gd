@@ -10,6 +10,8 @@ signal tiempo_actualizado(tiempo: float)
 signal tiempo_agotado()
 signal nivel_iniciado(nivel: int)
 signal objeto_combinado(ingredientes: Array[String], resultado: String)
+signal objetivos_nivel_actualizados(datos: Dictionary)
+signal panel_objetivos_solicitado(datos: Dictionary)
 
 const ESCENAS_NIVELES: Array[String] = [
 	"res://scenes/niveles/nivel_1_vestibulo_vampirico.tscn",
@@ -75,6 +77,7 @@ var juego_activo: bool = false
 var modo_auriculares_activo: bool = false
 var niveles_desbloqueados: int = 1
 var progreso_niveles: Dictionary = {}
+var objetivos_nivel_actual: Dictionary = {}
 
 
 func _process(delta: float) -> void:
@@ -108,6 +111,7 @@ func pausar_temporizador(pausado: bool) -> void:
 
 
 func cargar_nivel(numero_nivel: int) -> void:
+	objetivos_nivel_actual.clear()
 	if numero_nivel > ESCENAS_NIVELES.size():
 		juego_activo = false
 		if ResourceLoader.exists(ESCENA_PANTALLA_FINAL):
@@ -128,6 +132,7 @@ func cargar_nivel(numero_nivel: int) -> void:
 
 
 func reiniciar_nivel_actual() -> void:
+	objetivos_nivel_actual.clear()
 	var ruta_escena: String = ESCENAS_NIVELES[nivel_actual - 1]
 	iniciar_nivel(nivel_actual)
 	if ResourceLoader.exists(ruta_escena):
@@ -184,6 +189,18 @@ func limpiar_inventario() -> void:
 
 func mostrar_mensaje(texto: String) -> void:
 	mensaje_mostrado.emit(texto)
+
+
+func registrar_objetivos_nivel(datos: Dictionary) -> void:
+	objetivos_nivel_actual = datos.duplicate(true)
+	objetivos_nivel_actualizados.emit(objetivos_nivel_actual)
+
+
+func abrir_panel_objetivos(datos: Dictionary = {}) -> void:
+	if not datos.is_empty():
+		registrar_objetivos_nivel(datos)
+	if not objetivos_nivel_actual.is_empty():
+		panel_objetivos_solicitado.emit(objetivos_nivel_actual)
 
 
 func establecer_modo_auriculares(activo: bool) -> void:

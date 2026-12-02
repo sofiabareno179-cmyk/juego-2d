@@ -13,6 +13,13 @@ signal codigo_incorrecto()
 @export var consumir_llave_al_abrir: bool = true
 @export var titulo_panel: String = "Panel de Seguridad"
 
+## Alias de compatibilidad para consultar/asignar el código correcto de la salida.
+var codigo_correcto: String:
+	get:
+		return codigo_requerido
+	set(valor):
+		codigo_requerido = valor
+
 @export_group("Transición")
 @export var auto_avanzar_nivel: bool = true
 @export var nivel_destino: int = 0

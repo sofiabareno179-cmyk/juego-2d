@@ -85,7 +85,7 @@ func interactuar(_jugador: Node) -> void:
 	queue_free()
 
 
-func resaltar_pista(activo: bool) -> void:
+func resaltar_pista(activo: bool, mostrar_eco: bool = true) -> void:
 	_resaltado_activo = activo and es_pista_oculta
 
 	if brillo_pista:
@@ -94,7 +94,7 @@ func resaltar_pista(activo: bool) -> void:
 	if requiere_auriculares_para_ver and contenedor_visual:
 		contenedor_visual.modulate.a = 1.0 if _resaltado_activo else 0.18
 
-	if _resaltado_activo and not texto_pista_auriculares.is_empty():
+	if _resaltado_activo and mostrar_eco and not texto_pista_auriculares.is_empty():
 		GameManager.mostrar_mensaje(texto_pista_auriculares)
 
 

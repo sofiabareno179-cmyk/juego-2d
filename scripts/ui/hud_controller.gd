@@ -29,7 +29,17 @@ const COLORES_OBJETOS: Dictionary = {
 @onready var contenedor_slots: HBoxContainer = %ContenedorSlots
 @onready var panel_derrota: PanelContainer = %PanelDerrota
 @onready var boton_reintentar: Button = %BotonReintentar
+@onready var boton_objetivos: Button = %BotonObjetivos
+@onready var fondo_mision: ColorRect = %FondoMision
+@onready var etiqueta_titulo_mision: Label = %EtiquetaTituloMision
+@onready var etiqueta_resumen_objetos: Label = %EtiquetaResumenObjetos
+@onready var etiqueta_resumen_acertijo: Label = %EtiquetaResumenAcertijo
+@onready var etiqueta_resumen_salida: Label = %EtiquetaResumenSalida
+@onready var boton_cerrar_mision: Button = %BotonCerrarMision
 @onready var temporizador_mensaje: Timer = $TemporizadorMensaje
+
+var _frame_apertura_mision: int = -1
+var _movimiento_bloqueado_por_mision: bool = false
 
 
 func _ready() -> void:
@@ -39,6 +49,8 @@ func _ready() -> void:
 	GameManager.tiempo_agotado.connect(_on_tiempo_agotado)
 	GameManager.nivel_iniciado.connect(_on_nivel_iniciado)
 	GameManager.modo_auriculares_cambiado.connect(_on_modo_auriculares_cambiado)
+	GameManager.objetivos_nivel_actualizados.connect(_on_objetivos_nivel_actualizados)
+	GameManager.panel_objetivos_solicitado.connect(_on_panel_objetivos_solicitado)
 
 	if temporizador_mensaje:
 		temporizador_mensaje.one_shot = true
@@ -47,15 +59,50 @@ func _ready() -> void:
 
 	if boton_reintentar:
 		boton_reintentar.pressed.connect(_on_boton_reintentar_pressed)
+	if boton_objetivos:
+		boton_objetivos.pressed.connect(_on_boton_objetivos_pressed)
+	if boton_cerrar_mision:
+		boton_cerrar_mision.pressed.connect(cerrar_panel_mision)
 
 	if cuadro_mensajes:
 		cuadro_mensajes.visible = false
 	if panel_derrota:
 		panel_derrota.visible = false
+	if fondo_mision:
+		fondo_mision.visible = false
 
 	_actualizar_nivel_y_reloj()
 	_actualizar_inventario(GameManager.inventario)
 	_on_modo_auriculares_cambiado(GameManager.modo_auriculares_activo)
+	_actualizar_disponibilidad_objetivos()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if fondo_mision != null and fondo_mision.visible:
+		if Engine.get_process_frames() == _frame_apertura_mision:
+			return
+		if event.is_action_pressed("ui_cancel") or event.is_action_pressed("interactuar"):
+			cerrar_panel_mision()
+			get_viewport().set_input_as_handled()
+			return
+		if event is InputEventKey:
+			var key_event: InputEventKey = event as InputEventKey
+			if key_event.pressed and not key_event.echo and key_event.keycode == KEY_M:
+				cerrar_panel_mision()
+				get_viewport().set_input_as_handled()
+		return
+
+	if not GameManager.juego_activo:
+		return
+
+	if event is InputEventKey:
+		var key_event: InputEventKey = event as InputEventKey
+		if key_event.pressed and not key_event.echo and key_event.keycode == KEY_M:
+			var jugador := _obtener_jugador()
+			if jugador != null and "puede_moverse" in jugador and not bool(jugador.get("puede_moverse")):
+				return
+			_on_boton_objetivos_pressed()
+			get_viewport().set_input_as_handled()
 
 
 func mostrar_mensaje_hud(texto: String) -> void:
@@ -168,14 +215,92 @@ func _on_tiempo_actualizado(tiempo: float) -> void:
 
 
 func _on_tiempo_agotado() -> void:
+	cerrar_panel_mision()
 	if panel_derrota:
 		panel_derrota.visible = true
 
 
 func _on_nivel_iniciado(_nivel: int) -> void:
+	cerrar_panel_mision()
 	if panel_derrota:
 		panel_derrota.visible = false
 	_actualizar_nivel_y_reloj()
+	_actualizar_disponibilidad_objetivos()
+
+
+func abrir_panel_mision(datos: Dictionary = {}) -> void:
+	if fondo_mision == null:
+		return
+
+	var info: Dictionary = datos
+	if info.is_empty():
+		info = _obtener_datos_objetivos_actuales()
+	if info.is_empty():
+		return
+
+	if etiqueta_titulo_mision:
+		etiqueta_titulo_mision.text = str(info.get("titulo", GameManager.obtener_nombre_nivel()))
+	if etiqueta_resumen_objetos:
+		etiqueta_resumen_objetos.text = str(info.get("objetos", "Explora la habitación."))
+	if etiqueta_resumen_acertijo:
+		etiqueta_resumen_acertijo.text = str(info.get("acertijo", "Inspecciona las pistas del entorno."))
+	if etiqueta_resumen_salida:
+		etiqueta_resumen_salida.text = str(info.get("salida", "Abre la puerta de salida."))
+
+	var jugador := _obtener_jugador()
+	if jugador != null and "puede_moverse" in jugador and bool(jugador.get("puede_moverse")):
+		jugador.set("puede_moverse", false)
+		_movimiento_bloqueado_por_mision = true
+
+	_frame_apertura_mision = Engine.get_process_frames()
+	fondo_mision.visible = true
+
+
+func cerrar_panel_mision() -> void:
+	if fondo_mision != null:
+		fondo_mision.visible = false
+
+	if _movimiento_bloqueado_por_mision:
+		_movimiento_bloqueado_por_mision = false
+		var jugador := _obtener_jugador()
+		if jugador != null and is_instance_valid(jugador) and "puede_moverse" in jugador:
+			jugador.set("puede_moverse", true)
+
+
+func _obtener_datos_objetivos_actuales() -> Dictionary:
+	if not GameManager.objetivos_nivel_actual.is_empty():
+		return GameManager.objetivos_nivel_actual
+	var pergamino := get_tree().get_first_node_in_group("pergamino_objetivo")
+	if pergamino != null and pergamino.has_method("obtener_datos_mision"):
+		return pergamino.obtener_datos_mision()
+	return {}
+
+
+func _actualizar_disponibilidad_objetivos() -> void:
+	if boton_objetivos:
+		boton_objetivos.visible = not _obtener_datos_objetivos_actuales().is_empty()
+
+
+func _obtener_jugador() -> Node:
+	return get_tree().get_first_node_in_group("jugador")
+
+
+func _on_objetivos_nivel_actualizados(_datos: Dictionary) -> void:
+	_actualizar_disponibilidad_objetivos()
+
+
+func _on_panel_objetivos_solicitado(datos: Dictionary) -> void:
+	abrir_panel_mision(datos)
+
+
+func _on_boton_objetivos_pressed() -> void:
+	if fondo_mision != null and fondo_mision.visible:
+		cerrar_panel_mision()
+	else:
+		var jugador := _obtener_jugador()
+		if jugador != null and "puede_moverse" in jugador and not bool(jugador.get("puede_moverse")):
+			return
+		abrir_panel_mision()
 
 
 func _on_modo_auriculares_cambiado(activo: bool) -> void:

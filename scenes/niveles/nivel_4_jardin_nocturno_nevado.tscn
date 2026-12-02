@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene load_steps=11 format=3]
 
 [ext_resource type="Script" path="res://scripts/niveles/controlador_nivel.gd" id="1_ctrl"]
 [ext_resource type="PackedScene" path="res://scenes/entidades/jugador.tscn" id="2_jugador"]
@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" path="res://scenes/entidades/puerta_salida.tscn" id="4_puerta"]
 [ext_resource type="PackedScene" path="res://scenes/entidades/panel_acertijo.tscn" id="5_panel"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud_juego.tscn" id="6_hud"]
+[ext_resource type="PackedScene" path="res://scenes/entidades/pergamino_objetivo.tscn" id="7_pergamino"]
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_nieve_noche"]
 emission_shape = 3
@@ -24,7 +25,7 @@ size = Vector2(32, 570)
 [node name="Nivel4JardinNocturnoNevado" type="Node2D"]
 script = ExtResource("1_ctrl")
 numero_nivel = 4
-mensaje_introduccion = "Última etapa: Jardín Gótico bajo la luna llena. Usa tus auriculares (Q) cerca de las estatuas para hallar los artefactos y la clave maestra."
+mensaje_introduccion = "Última etapa: lee el pergamino sobre la piedra nevada [E] y usa tus auriculares [Q] en la oscuridad."
 
 [node name="DecoradoFondo" type="Node2D" parent="."]
 
@@ -127,20 +128,36 @@ position = Vector2(360, 330)
 id_acertijo = "cuervo_oeste"
 texto_etiqueta = "[E] Estatua con Cuervo"
 nombre_visible = "Estatua Cuervo"
-mensaje_examen = "Una estatua cubierta de nieve con un cuervo posado. Solo el silencio responde."
-mensaje_auriculares = "El cuervo grazna una frecuencia oculta: 'Inicio de la clave maestra: 926...'."
+mensaje_examen = "Una estatua cubierta de nieve con un cuervo posado. Activa [Q] para escuchar su frecuencia oculta."
+mensaje_auriculares = "El cuervo grazna en la oscuridad: 'Los dos primeros dígitos de la clave maestra son 9 y 2 (92...)'."
 es_pista_oculta = true
 color_base = Color(0.24, 0.25, 0.34, 1)
+
+[node name="LapidaEpitafio" parent="." instance=ExtResource("5_panel")]
+position = Vector2(270, 245)
+id_acertijo = "lapida_epitafio_n4"
+texto_etiqueta = "[E] Leer Epitafio"
+nombre_visible = "Lápida Helada"
+mensaje_examen = "Epitafio grabado en la lápida: 'A la sexta campanada se alza la luna llena. El dígito central de la clave es 6'."
+color_base = Color(0.32, 0.36, 0.44, 1)
 
 [node name="EstatuaCuervoEste" parent="." instance=ExtResource("5_panel")]
 position = Vector2(920, 330)
 id_acertijo = "cuervo_este"
 texto_etiqueta = "[E] Estatua Nocturna"
 nombre_visible = "Estatua Nocturna"
-mensaje_examen = "Otra estatua cubierta de escarcha. Parece ocultar un secreto en la oscuridad."
-mensaje_auriculares = "Eco nocturno: '...y termina con 14. Clave completa: 92614'."
+mensaje_examen = "Otra estatua cubierta de escarcha. Parece guardar un eco nocturno; usa [Q] para oírlo."
+mensaje_auriculares = "Eco nocturno de la estatua este: 'La clave maestra cierra con los últimos dos dígitos: 1 y 4 (...14)'."
 es_pista_oculta = true
 color_base = Color(0.24, 0.25, 0.34, 1)
+
+[node name="PergaminoObjetivo" parent="." instance=ExtResource("7_pergamino")]
+position = Vector2(535, 525)
+tipo_soporte = 2
+titulo_mision = "Nivel 4: Jardín Nevado (Noche)"
+resumen_objetos = "Usa tus auriculares [Q] para ubicar y recoger la Rosa Escarchada (suroeste) y la Gema Nocturna (sureste). Juntas forjarán la Llave de Escape Final."
+resumen_acertijo = "Escucha los ecos ocultos de las dos Estatuas con [Q] y lee el epitafio de la Lápida Helada al noroeste para reunir los 5 dígitos de la clave maestra."
+resumen_salida = "Entrega la Llave de Escape Final en la Reja Principal al norte [E] e introduce la clave maestra de 5 dígitos para escapar de la mansión."
 
 [node name="RosaEscarchada" parent="." instance=ExtResource("3_objeto")]
 position = Vector2(245, 490)

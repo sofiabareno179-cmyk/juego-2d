@@ -1,0 +1,178 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/entidades/pergamino_objetivo.gd" id="1_pergamino"]
+
+[sub_resource type="Gradient" id="Gradient_brillo"]
+colors = PackedColorArray(1, 0.9, 0.45, 0.95, 1, 0.72, 0.25, 0.35, 1, 0.6, 0.15, 0)
+offsets = PackedFloat32Array(0, 0.45, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_brillo"]
+gradient = SubResource("Gradient_brillo")
+width = 48
+height = 48
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cuerpo"]
+size = Vector2(38, 34)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_zona"]
+size = Vector2(64, 58)
+
+[node name="PergaminoObjetivo" type="StaticBody2D"]
+collision_layer = 5
+collision_mask = 0
+script = ExtResource("1_pergamino")
+
+[node name="BaseSoporte" type="Node2D" parent="."]
+
+[node name="Atril" type="Node2D" parent="BaseSoporte"]
+
+[node name="BaseAtril" type="ColorRect" parent="BaseSoporte/Atril"]
+offset_left = -18.0
+offset_top = 4.0
+offset_right = 18.0
+offset_bottom = 18.0
+color = Color(0.2, 0.11, 0.08, 1)
+
+[node name="TableroAtril" type="ColorRect" parent="BaseSoporte/Atril"]
+offset_left = -20.0
+offset_top = -16.0
+offset_right = 20.0
+offset_bottom = 10.0
+color = Color(0.32, 0.18, 0.12, 1)
+
+[node name="BordeAtril" type="ColorRect" parent="BaseSoporte/Atril"]
+offset_left = -18.0
+offset_top = -14.0
+offset_right = 18.0
+offset_bottom = 8.0
+color = Color(0.42, 0.24, 0.16, 1)
+
+[node name="Mesa" type="Node2D" parent="BaseSoporte"]
+visible = false
+
+[node name="SombraMesa" type="ColorRect" parent="BaseSoporte/Mesa"]
+offset_left = -24.0
+offset_top = 10.0
+offset_right = 24.0
+offset_bottom = 18.0
+color = Color(0.06, 0.04, 0.08, 0.5)
+
+[node name="TableroMesa" type="ColorRect" parent="BaseSoporte/Mesa"]
+offset_left = -24.0
+offset_top = -15.0
+offset_right = 24.0
+offset_bottom = 13.0
+color = Color(0.28, 0.13, 0.12, 1)
+
+[node name="TapeteMesa" type="ColorRect" parent="BaseSoporte/Mesa"]
+offset_left = -19.0
+offset_top = -11.0
+offset_right = 19.0
+offset_bottom = 9.0
+color = Color(0.5, 0.09, 0.15, 1)
+
+[node name="PiedraNevada" type="Node2D" parent="BaseSoporte"]
+visible = false
+
+[node name="RocaBase" type="Polygon2D" parent="BaseSoporte/PiedraNevada"]
+color = Color(0.34, 0.39, 0.48, 1)
+polygon = PackedVector2Array(-24, 6, -18, -14, 18, -14, 24, 6, 16, 17, -16, 17)
+
+[node name="CapaNieve" type="Polygon2D" parent="BaseSoporte/PiedraNevada"]
+color = Color(0.92, 0.96, 1, 0.95)
+polygon = PackedVector2Array(-20, -6, -16, -15, 16, -15, 20, -6, 10, -2, -10, -2)
+
+[node name="PergaminoVisual" type="Node2D" parent="."]
+position = Vector2(0, -3)
+
+[node name="RolloSuperior" type="ColorRect" parent="PergaminoVisual"]
+offset_left = -13.0
+offset_top = -11.0
+offset_right = 13.0
+offset_bottom = -7.0
+color = Color(0.76, 0.62, 0.38, 1)
+
+[node name="HojaPergamino" type="ColorRect" parent="PergaminoVisual"]
+offset_left = -11.0
+offset_top = -8.0
+offset_right = 11.0
+offset_bottom = 8.0
+color = Color(0.95, 0.88, 0.68, 1)
+
+[node name="RolloInferior" type="ColorRect" parent="PergaminoVisual"]
+offset_left = -13.0
+offset_top = 7.0
+offset_right = 13.0
+offset_bottom = 11.0
+color = Color(0.76, 0.62, 0.38, 1)
+
+[node name="LineaTexto1" type="ColorRect" parent="PergaminoVisual"]
+offset_left = -7.0
+offset_top = -5.0
+offset_right = 7.0
+offset_bottom = -3.0
+color = Color(0.42, 0.28, 0.18, 0.75)
+
+[node name="LineaTexto2" type="ColorRect" parent="PergaminoVisual"]
+offset_left = -7.0
+offset_top = -1.0
+offset_right = 5.0
+offset_bottom = 1.0
+color = Color(0.42, 0.28, 0.18, 0.75)
+
+[node name="SelloLacre" type="ColorRect" parent="PergaminoVisual"]
+offset_left = 2.0
+offset_top = 1.0
+offset_right = 8.0
+offset_bottom = 6.0
+color = Color(0.78, 0.12, 0.18, 1)
+
+[node name="IndicadorAtencion" type="Node2D" parent="."]
+position = Vector2(0, -34)
+
+[node name="IndicadorBrillo" type="Sprite2D" parent="IndicadorAtencion"]
+texture = SubResource("GradientTexture2D_brillo")
+
+[node name="EstrellaIndicador" type="Polygon2D" parent="IndicadorAtencion"]
+color = Color(1, 0.94, 0.55, 1)
+polygon = PackedVector2Array(0, -8, 2.5, -2.5, 8, 0, 2.5, 2.5, 0, 8, -2.5, 2.5, -8, 0, -2.5, -2.5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_cuerpo")
+
+[node name="ZonaInteraccion" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ZonaInteraccion"]
+shape = SubResource("RectangleShape2D_zona")
+
+[node name="EtiquetaNombre" type="Label" parent="."]
+offset_left = -58.0
+offset_top = 18.0
+offset_right = 58.0
+offset_bottom = 34.0
+theme_override_colors/font_color = Color(0.98, 0.9, 0.62, 0.95)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 11
+text = "Pergamino"
+horizontal_alignment = 1
+
+[node name="EtiquetaInteraccion" type="Label" parent="."]
+visible = false
+offset_left = -64.0
+offset_top = -54.0
+offset_right = 64.0
+offset_bottom = -36.0
+theme_override_colors/font_color = Color(1, 0.92, 0.55, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.95)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 12
+text = "[E] Leer Misión"
+horizontal_alignment = 1

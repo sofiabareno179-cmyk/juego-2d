@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/hud_controller.gd" id="1_hud"]
 
@@ -32,6 +32,18 @@ corner_radius_top_left = 10
 corner_radius_top_right = 10
 corner_radius_bottom_left = 6
 corner_radius_bottom_right = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mision"]
+bg_color = Color(0.11, 0.07, 0.11, 0.97)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.86, 0.68, 0.28, 0.95)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_left = 12
+corner_radius_bottom_right = 12
 
 [node name="HudJuego" type="CanvasLayer"]
 layer = 10
@@ -98,6 +110,15 @@ text = "[Q] Auriculares: Listos"
 horizontal_alignment = 2
 vertical_alignment = 1
 
+[node name="BotonObjetivos" type="Button" parent="Interfaz/BarraSuperior/MargenSuperior/FilaSuperior"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(114, 0)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 0.9, 0.58, 1)
+theme_override_font_sizes/font_size = 13
+text = "[M] Misión"
+
 [node name="CuadroMensajes" type="PanelContainer" parent="Interfaz"]
 unique_name_in_owner = true
 visible = false
@@ -107,9 +128,9 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -360.0
-offset_top = -170.0
-offset_right = 360.0
+offset_left = -410.0
+offset_top = -188.0
+offset_right = 410.0
 offset_bottom = -96.0
 grow_horizontal = 2
 grow_vertical = 0
@@ -211,6 +232,118 @@ horizontal_alignment = 1
 unique_name_in_owner = true
 layout_mode = 2
 text = "Reintentar Nivel"
+
+[node name="FondoMision" type="ColorRect" parent="Interfaz"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.01, 0.04, 0.68)
+
+[node name="CentroMision" type="CenterContainer" parent="Interfaz/FondoMision"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelMision" type="PanelContainer" parent="Interfaz/FondoMision/CentroMision"]
+custom_minimum_size = Vector2(650, 390)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_mision")
+
+[node name="MargenMision" type="MarginContainer" parent="Interfaz/FondoMision/CentroMision/PanelMision"]
+layout_mode = 2
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 22
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 22
+
+[node name="VBoxMision" type="VBoxContainer" parent="Interfaz/FondoMision/CentroMision/PanelMision/MargenMision"]
+layout_mode = 2
+theme_override_constants/separation = 11
+
+[node name="EtiquetaTituloMision" type="Label" parent="Interfaz/FondoMision/CentroMision/PanelMision/MargenMision/VBoxMision"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.54, 1)
+theme_override_font_sizes/font_size = 21
+text = "Pergamino de Misión"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="SeparadorSuperior" type="HSeparator" parent="Interfaz/FondoMision/CentroMision/PanelMision/MargenMision/VBoxMision"]
+layout_mode = 2
+
+[node name="TituloObjetos" type="Label" parent="Interfaz/FondoMision/CentroMision/PanelMision/MargenMision/VBoxMision"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.78, 0.36, 1)
+theme_override_font_sizes/font_size = 13
+text = "◆ OBJETOS POR BUSCAR"
+
+[node name="EtiquetaResumenObjetos" type="Label" parent="Interfaz/FondoMision/CentroMision/PanelMision/MargenMision/VBoxMision"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.93, 0.96, 1)
+theme_override_font_sizes/font_size = 15
+text = "Resumen de objetos."
+autowrap_mode = 3
+
+[node name="TituloAcertijo" type="Label" parent="Interfaz/FondoMision/CentroMision/PanelMision/MargenMision/VBoxMision"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.88, 1, 1)
+theme_override_font_sizes/font_size = 13
+text = "◆ ACERTIJOS Y PISTAS DE CONTRASEÑA"
+
+[node name="EtiquetaResumenAcertijo" type="Label" parent="Interfaz/FondoMision/CentroMision/PanelMision/MargenMision/VBoxMision"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.93, 0.96, 1)
+theme_override_font_sizes/font_size = 15
+text = "Resumen de acertijos."
+autowrap_mode = 3
+
+[node name="TituloSalida" type="Label" parent="Interfaz/FondoMision/CentroMision/PanelMision/MargenMision/VBoxMision"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.44, 0.5, 1)
+theme_override_font_sizes/font_size = 13
+text = "◆ CÓMO ABRIR LA SALIDA"
+
+[node name="EtiquetaResumenSalida" type="Label" parent="Interfaz/FondoMision/CentroMision/PanelMision/MargenMision/VBoxMision"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.93, 0.96, 1)
+theme_override_font_sizes/font_size = 15
+text = "Resumen de la salida."
+autowrap_mode = 3
+
+[node name="SeparadorInferior" type="HSeparator" parent="Interfaz/FondoMision/CentroMision/PanelMision/MargenMision/VBoxMision"]
+layout_mode = 2
+
+[node name="FilaPieMision" type="HBoxContainer" parent="Interfaz/FondoMision/CentroMision/PanelMision/MargenMision/VBoxMision"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="AyudaMision" type="Label" parent="Interfaz/FondoMision/CentroMision/PanelMision/MargenMision/VBoxMision/FilaPieMision"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.75, 0.74, 0.82, 0.85)
+theme_override_font_sizes/font_size = 12
+text = "Vuelve a consultar este pergamino con [M] o el botón superior."
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="BotonCerrarMision" type="Button" parent="Interfaz/FondoMision/CentroMision/PanelMision/MargenMision/VBoxMision/FilaPieMision"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(140, 36)
+layout_mode = 2
+focus_mode = 0
+text = "Cerrar [Esc]"
 
 [node name="TemporizadorMensaje" type="Timer" parent="."]
 one_shot = true

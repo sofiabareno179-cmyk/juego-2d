@@ -116,12 +116,12 @@ func interactuar(_jugador: Node) -> void:
 			acertijo_activado.emit(id_acertijo, self)
 
 
-func resaltar_pista(activo: bool) -> void:
+func resaltar_pista(activo: bool, mostrar_eco: bool = true) -> void:
 	_resaltado_activo = activo and es_pista_oculta
 	if brillo_pista:
 		brillo_pista.visible = _resaltado_activo
 
-	if _resaltado_activo and not mensaje_auriculares.is_empty():
+	if _resaltado_activo and mostrar_eco and not mensaje_auriculares.is_empty():
 		GameManager.mostrar_mensaje(mensaje_auriculares)
 
 

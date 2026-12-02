@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="Script" path="res://scripts/niveles/controlador_nivel.gd" id="1_ctrl"]
 [ext_resource type="PackedScene" path="res://scenes/entidades/jugador.tscn" id="2_jugador"]
@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" path="res://scenes/entidades/puerta_salida.tscn" id="4_puerta"]
 [ext_resource type="PackedScene" path="res://scenes/entidades/panel_acertijo.tscn" id="5_panel"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud_juego.tscn" id="6_hud"]
+[ext_resource type="PackedScene" path="res://scenes/entidades/pergamino_objetivo.tscn" id="7_pergamino"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_muro_horiz"]
 size = Vector2(1024, 32)
@@ -16,7 +17,7 @@ size = Vector2(32, 570)
 [node name="Nivel1VestibuloVampirico" type="Node2D"]
 script = ExtResource("1_ctrl")
 numero_nivel = 1
-mensaje_introduccion = "Gran Vestíbulo: recoge ambas mitades de la llave, lee el pergamino y abre el portón."
+mensaje_introduccion = "Gran Vestíbulo: lee el pergamino brillante junto a ti [E] para conocer tus objetivos."
 
 [node name="DecoradoFondo" type="Node2D" parent="."]
 
@@ -211,23 +212,36 @@ color_visual = Color(0.92, 0.68, 0.24, 1)
 
 [node name="PergaminoCodigo" parent="." instance=ExtResource("5_panel")]
 position = Vector2(430, 436)
-id_acertijo = "pergamino_nivel_1"
-texto_etiqueta = "[E] Leer Pergamino"
-nombre_visible = "Pergamino"
-mensaje_examen = "Pergamino junto a las velas: 'La cerradura del vestíbulo responde al número 482'."
-mensaje_auriculares = "Un susurro metálico repite la cifra: 4 - 8 - 2."
-es_pista_oculta = true
+id_acertijo = "nota_velas_n1"
+texto_etiqueta = "[E] Leer Nota"
+nombre_visible = "Nota Rasgada"
+mensaje_examen = "Nota rasgada junto a las velas: 'Primer dígito: suma los peldaños de la escalinata izquierda (2) y la derecha (2) -> 4'."
 color_base = Color(0.84, 0.76, 0.54, 1)
+
+[node name="LibroAntiguo" parent="." instance=ExtResource("5_panel")]
+position = Vector2(830, 436)
+id_acertijo = "libro_vestibulo_n1"
+texto_etiqueta = "[E] Leer Libro"
+nombre_visible = "Libro Antiguo"
+mensaje_examen = "Libro antiguo junto al escritorio: 'Segundo dígito: el doble del primero, tantas patas como la araña de la cripta -> 8'."
+color_base = Color(0.52, 0.2, 0.24, 1)
 
 [node name="GargolaOeste" parent="." instance=ExtResource("5_panel")]
 position = Vector2(260, 495)
 id_acertijo = "gargola_nivel_1"
 texto_etiqueta = "[E] Inspeccionar Gárgola"
 nombre_visible = "Gárgola"
-mensaje_examen = "Una gárgola de piedra fría vigila el vestíbulo."
-mensaje_auriculares = "Susurro entre los colmillos: 'Las dos mitades de hierro se unirán solas en tus manos'."
+mensaje_examen = "Grabado en la gárgola: 'Tercer dígito: tantas mitades como requiere la llave de hierro (2)'. Usa [Q] para oír su eco."
+mensaje_auriculares = "Susurro entre los colmillos: 'Dos mitades forjan la llave... el tercer dígito es 2'."
 es_pista_oculta = true
 color_base = Color(0.36, 0.34, 0.42, 1)
+
+[node name="PergaminoObjetivo" parent="." instance=ExtResource("7_pergamino")]
+position = Vector2(535, 515)
+titulo_mision = "Nivel 1: Gran Vestíbulo Vampírico"
+resumen_objetos = "Recoge la Mitad de Llave A (cofre izquierdo) y la Mitad de Llave B (escritorio derecho). Se fusionarán automáticamente en la Llave de Hierro Vampírica."
+resumen_acertijo = "Inspecciona las 3 pistas del salón (Nota Rasgada, Libro Antiguo y Gárgola con [Q]) para deducir los 3 dígitos de la cerradura."
+resumen_salida = "Acércate al Portón del Vestíbulo al norte con la Llave de Hierro Vampírica, presiona [E] e introduce el código numérico de 3 dígitos."
 
 [node name="PuertaSalida" parent="." instance=ExtResource("4_puerta")]
 position = Vector2(640, 96)

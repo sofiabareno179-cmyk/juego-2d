@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="Script" path="res://scripts/niveles/controlador_nivel.gd" id="1_ctrl"]
 [ext_resource type="PackedScene" path="res://scenes/entidades/jugador.tscn" id="2_jugador"]
@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" path="res://scenes/entidades/puerta_salida.tscn" id="4_puerta"]
 [ext_resource type="PackedScene" path="res://scenes/entidades/panel_acertijo.tscn" id="5_panel"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud_juego.tscn" id="6_hud"]
+[ext_resource type="PackedScene" path="res://scenes/entidades/pergamino_objetivo.tscn" id="7_pergamino"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_muro_horiz"]
 size = Vector2(1024, 32)
@@ -16,7 +17,7 @@ size = Vector2(32, 570)
 [node name="Nivel3SalonCarmesi" type="Node2D"]
 script = ExtResource("1_ctrl")
 numero_nivel = 3
-mensaje_introduccion = "Galería Carmesí: usa tus auriculares (Q) cerca de los retratos para escuchar la melodía del órgano."
+mensaje_introduccion = "Galería Carmesí: revisa el pergamino sobre la mesa [E] y usa tus auriculares [Q] cerca de los retratos."
 secuencia_esperada = Array[String](["organo_do", "organo_mi", "organo_sol"])
 recompensas_secuencia = Array[String](["medallon_sangre"])
 mensaje_secuencia_completada = "¡El órgano de tubos resuena y abre un compartimento con el Medallón de Sangre!"
@@ -119,8 +120,8 @@ position = Vector2(240, 225)
 id_acertijo = "retrato_1"
 texto_etiqueta = "[E] Observar Retrato I"
 nombre_visible = "Retrato I"
-mensaje_examen = "Un retrato antiguo bañado en luz carmesí. Parece murmurar en silencio..."
-mensaje_auriculares = "Susurro del Retrato I: 'Primera nota de la sinfonía: DO. Primeros dígitos: 71'."
+mensaje_examen = "Un retrato antiguo bañado en luz carmesí. Activa tus auriculares [Q] para escuchar su susurro."
+mensaje_auriculares = "Susurro del Retrato I: 'Primera nota del acorde: DO. Primer dígito de la clave: 7 (las siete notas de la escala)'."
 es_pista_oculta = true
 color_base = Color(0.48, 0.14, 0.18, 1)
 
@@ -129,8 +130,8 @@ position = Vector2(240, 435)
 id_acertijo = "retrato_2"
 texto_etiqueta = "[E] Observar Retrato II"
 nombre_visible = "Retrato II"
-mensaje_examen = "Retrato de una violinista pálida. Algo resuena dentro del lienzo."
-mensaje_auriculares = "Susurro del Retrato II: 'Segunda nota: MI. Últimos dígitos de la clave: 94'."
+mensaje_examen = "Retrato de una violinista pálida. Algo vibra en el lienzo; usa [Q] para percibir su frecuencia."
+mensaje_auriculares = "Susurro del Retrato II: 'Segunda nota: MI. Los dos dígitos centrales de la clave son 1 y 9 (19)'."
 es_pista_oculta = true
 color_base = Color(0.48, 0.14, 0.18, 1)
 
@@ -139,10 +140,18 @@ position = Vector2(1040, 225)
 id_acertijo = "retrato_3"
 texto_etiqueta = "[E] Observar Retrato III"
 nombre_visible = "Retrato III"
-mensaje_examen = "Retrato del señor del castillo junto al órgano."
-mensaje_auriculares = "Susurro del Retrato III: 'Tercera nota para cerrar el acorde: SOL'."
+mensaje_examen = "Retrato del señor del castillo junto al órgano. Usa [Q] cerca del cuadro para descifrar su eco."
+mensaje_auriculares = "Susurro del Retrato III: 'Tercera nota para cerrar el acorde: SOL. El último dígito iguala a las 4 teclas del órgano: 4'."
 es_pista_oculta = true
 color_base = Color(0.48, 0.14, 0.18, 1)
+
+[node name="PergaminoObjetivo" parent="." instance=ExtResource("7_pergamino")]
+position = Vector2(535, 520)
+tipo_soporte = 1
+titulo_mision = "Nivel 3: Galería Carmesí"
+resumen_objetos = "Resuelve el acorde del órgano central para recibir el Medallón de Sangre y recoge el Fragmento Lunar bajo el ventanal derecho (usa [Q] para detectarlo). Ambos formarán la Llave de la Reja Norte."
+resumen_acertijo = "Activa tus auriculares [Q] frente a los tres retratos antiguos (Retrato I, II y III) para descubrir el orden de las notas musicales y los 4 dígitos de la contraseña."
+resumen_salida = "Lleva la Llave de la Reja Norte a la puerta superior [E] e introduce el código de 4 dígitos revelado por los retratos."
 
 [node name="OrganoDo" parent="." instance=ExtResource("5_panel")]
 position = Vector2(510, 285)
