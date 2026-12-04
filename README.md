@@ -1,84 +1,43 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="icon.svg">
-  <img src="icon.svg" width="150" alt="Escape Room 2D">
-</picture>
+<img src="icon.svg" width="130" alt="Escape Room 2D">
 
 # 🩸 Escape Room 2D
-
-## *Sinfonía de Sangre y Nieve*
+### *Sinfonía de Sangre y Nieve*
 
 **Una aventura gótica de acertijos, llaves ocultas y nieve eterna.**
 
 [![Godot 4.7](https://img.shields.io/badge/Godot-4.7-478CBF?style=for-the-badge&logo=godotengine&logoColor=white)](https://godotengine.org/)
 [![GDScript](https://img.shields.io/badge/GDScript-355570?style=for-the-badge&logo=godotengine&logoColor=white)](https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html)
-[![PC](https://img.shields.io/badge/Plataforma-PC-8E44AD?style=for-the-badge)](#-ejecucion)
+[![Plataforma](https://img.shields.io/badge/Plataforma-PC-8E44AD?style=for-the-badge)](#-ejecución)
+
+*Cuatro escenarios. Un misterio. ¿Lograrás escapar antes de que se agote el tiempo?*
 
 </div>
 
-> *Las puertas se cierran tras ti.  
-> Cada susurro es una pista. Cada segundo cuenta.*
-
 ---
 
-## 🌌 La historia
+> **🌌 La mansión ha despertado.**  
+> Las puertas se cierran tras de ti. Cada susurro es una pista y cada segundo cuenta.
 
-La mansión ha despertado.
+Explora sus cuatro escenarios, encuentra objetos perdidos, descifra códigos antiguos y combina fragmentos misteriosos. Solo la llave final podrá liberarte de la **Sinfonía de Sangre y Nieve**.
 
-Recorre sus cuatro escenarios, encuentra objetos perdidos, descifra códigos antiguos y combina fragmentos misteriosos antes de que el temporizador llegue a cero. Solo la llave final podrá liberarte de la **Sinfonía de Sangre y Nieve**.
+## 🖤 Una aventura llena de misterio
 
----
-
-## 🖤 Características
-
-<table>
-  <tr>
-    <td width="50%">
-
-### 🗝️ Colecciona
-
-Busca piezas ocultas, llaves y fragmentos repartidos por cada escenario.
-
-### 🧩 Combina
-
-Las recetas correctas se unen automáticamente dentro del inventario.
-
-### ⏱️ Sobrevive
-
-Cada nivel posee su propio reloj y su propio límite de tiempo.
-
-</td>
-<td width="50%">
-
-### 🎧 Escucha
-
-Activa el Modo Concentración para revelar pistas imposibles de ver.
-
-### ❄️ Resiste
-
-La nieve afecta el movimiento y convierte cada paso en un desafío.
-
-### 🔐 Descifra
-
-Resuelve acertijos, introduce códigos y abre las puertas de la mansión.
-
-</td>
-  </tr>
-</table>
-
----
+| 🗝️ **Colecciona** | 🧩 **Combina** | ⏱️ **Sobrevive** |
+|:---|:---|:---|
+| Busca piezas ocultas, llaves y fragmentos repartidos por cada escenario. | Las recetas correctas se unen automáticamente dentro del inventario. | Cada nivel tiene su propio reloj y límite de tiempo. |
+| 🎧 **Escucha** | ❄️ **Resiste** | 🔐 **Descifra** |
+| Activa el Modo Concentración para revelar pistas imposibles de ver. | La nieve afecta el movimiento y convierte cada paso en un desafío. | Resuelve acertijos, introduce códigos y abre las puertas de la mansión. |
 
 ## 🗺️ Expedición por la mansión
 
-| | Nivel | Escenario | Desafío | Tiempo |
-|:-:|:-:|---|---|:-:|
+|  | Nivel | Escenario | Desafío | Tiempo |
+|:---:|:---:|:---|:---|:---:|
 | 🩸 | **I** | Gran Vestíbulo Vampírico | Reunir las mitades de la llave | `3:00` |
 | 🌨️ | **II** | Jardín Nevado — Día | Ordenar las flores congeladas | `3:30` |
 | 🎹 | **III** | Galería Carmesí | Resolver el acorde musical | `4:00` |
 | 🌙 | **IV** | Jardín Nevado — Noche | Forjar la llave de escape | `4:30` |
-
----
 
 ## 🎮 Controles
 
@@ -94,33 +53,23 @@ Resuelve acertijos, introduce códigos y abre las puertas de la mansión.
 
 </div>
 
----
-
-## 🚀 Ejecución
+## 🚀 Empieza a jugar
 
 ### Requisitos
 
-- <a href="https://godotengine.org/download/">Godot Engine 4.7</a> o una versión compatible
+- [Godot Engine 4.7](https://godotengine.org/download/) o una versión compatible
 - Git, si vas a clonar el proyecto
 
-### Obtener el proyecto
+### Instalación
 
 ```bash
 git clone <URL-DEL-REPOSITORIO>
 cd juego-2d
 ```
 
-Luego:
+Abre Godot, selecciona **Importar** y busca `project.godot`. Cuando termine la importación, ejecuta el proyecto con `F5` o `F6` y selecciona **Jugar** en el menú principal.
 
-1. Abre **Godot Engine**.
-2. Selecciona **Importar**.
-3. Busca el archivo `project.godot`.
-4. Pulsa **Ejecutar proyecto** con `F5` o `F6`.
-5. En el menú principal, selecciona **Jugar**.
-
----
-
-## 🧭 Guía rápida
+## 🧭 Tu misión
 
 ```mermaid
 flowchart LR
@@ -139,41 +88,35 @@ flowchart LR
 3. Usa auriculares cerca de pistas ocultas.
 4. Recoge llaves y objetos necesarios.
 5. Resuelve las secuencias y combina las piezas.
-6. Lleva la llave correcta a la puerta.
-7. Introduce el código para avanzar.
+6. Lleva la llave correcta a la puerta e introduce el código para avanzar.
 
----
-
-## 🧱 Arquitectura del proyecto
+## 🧱 Dentro del proyecto
 
 ```text
 juego-2d
-│
-├── 📄 project.godot
-├── 🖼️ icon.svg
-│
-├── 📂 scenes
+├── project.godot
+├── icon.svg
+├── scenes/
 │   ├── menu_principal.tscn
 │   ├── pantalla_final.tscn
 │   ├── entidades/
 │   ├── niveles/
 │   └── ui/
-│
-└── 📂 scripts
+└── scripts/
     ├── autoload/
     ├── entidades/
     ├── niveles/
     └── ui/
 ```
 
-| Archivo / Sistema | Responsabilidad |
-|---|---|
-| `GameManager` | Inventario, tiempo, combinaciones y transiciones |
-| `Jugador` | Movimiento, nieve, interacción y auriculares |
-| `ControladorNivel` | Secuencias, objetivos y recompensas |
-| `PuertaSalida` | Validación de llaves y códigos |
-| `HUD` | Nivel, reloj, mensajes e inventario |
-| `PergaminoObjetivo` | Objetivos de cada escenario |
+| Sistema | Qué hace |
+|:---|:---|
+| `GameManager` | Gestiona inventario, tiempo, combinaciones y transiciones. |
+| `Jugador` | Controla movimiento, nieve, interacción y auriculares. |
+| `ControladorNivel` | Administra secuencias, objetivos y recompensas. |
+| `PuertaSalida` | Valida llaves y códigos. |
+| `HUD` | Muestra nivel, reloj, mensajes e inventario. |
+| `PergaminoObjetivo` | Presenta los objetivos de cada escenario. |
 
 ---
 
