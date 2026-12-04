@@ -118,17 +118,6 @@ Luego:
 4. Pulsa **Ejecutar proyecto** con `F5` o `F6`.
 5. En el menú principal, selecciona **Jugar**.
 
-<details>
-<summary><strong>📦 Exportar una versión jugable para Windows</strong></summary>
-
-1. Abre el proyecto en Godot.
-2. Ve a **Proyecto → Exportar**.
-3. Instala la plantilla de exportación de Windows.
-4. Añade un preset de exportación.
-5. Selecciona el archivo de salida y haz clic en **Exportar proyecto**.
-
-</details>
-
 ---
 
 ## 🧭 Guía rápida
@@ -185,42 +174,6 @@ juego-2d
 | `PuertaSalida` | Validación de llaves y códigos |
 | `HUD` | Nivel, reloj, mensajes e inventario |
 | `PergaminoObjetivo` | Objetivos de cada escenario |
-
----
-
-## 🛠️ Crear un nuevo nivel
-
-<details>
-<summary><strong>Ver pasos de desarrollo</strong></summary>
-
-1. Duplica una escena existente dentro de `scenes/niveles/`.
-2. Cambia el `numero_nivel` y la introducción del controlador.
-3. Configura objetos, pistas, secuencias y puertas.
-4. Define una llave y un código de salida.
-5. Añade la escena a `ESCENAS_NIVELES` en `game_manager.gd`.
-6. Ejecuta el proyecto y prueba el recorrido completo.
-
-</details>
-
----
-
-## 🤝 Contribuir
-
-Las contribuciones son bienvenidas.
-
-```bash
-# 1. Crea tu rama
-git switch -c feature/nueva-mecanica
-
-# 2. Realiza y prueba tus cambios
-
-# 3. Guarda los cambios
-git add .
-git commit -m "Agrega nueva mecánica"
-
-# 4. Envía tu rama
-git push origin feature/nueva-mecanica
-```
 
 ---
 
